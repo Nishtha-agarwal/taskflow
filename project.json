@@ -1,0 +1,23 @@
+{
+  "overview": "A polished, full-featured task management app with categories, priorities, due dates, and a dashboard overview. Log in with Internet Identity to manage your personal to-do lists in a clean, productivity-focused interface.",
+  "features": [
+    "Create, edit, and delete tasks with title, description, priority, due date, and category",
+    "Dashboard overview showing total, completed, and overdue task counts",
+    "Organize tasks into custom categories with filter shortcuts",
+    "Filter and sort tasks by priority, status, due date, or category",
+    "Search tasks by title or description",
+    "Mark tasks complete with a single click",
+    "Responsive design with collapsible sidebar for mobile",
+    "Secure login via Internet Identity"
+  ],
+  "category": "productivity",
+  "tags": [
+    "todo",
+    "task-manager",
+    "productivity",
+    "categories",
+    "priorities",
+    "dashboard"
+  ],
+  "last_updated": "2026-04-25T07:58:15.614Z"
+}

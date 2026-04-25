@@ -1,0 +1,77 @@
+type UserId = principal;
+type UpdateTaskInput = 
+ record {
+   categoryId: opt CategoryId;
+   description: text;
+   dueDate: opt Timestamp;
+   id: TaskId;
+   priority: Priority;
+   title: text;
+ };
+type Timestamp = int;
+type TaskId = nat;
+type TaskFilter = 
+ record {
+   categoryId: opt CategoryId;
+   priority: opt Priority;
+   searchText: opt text;
+   status: opt Status;
+ };
+type Task = 
+ record {
+   categoryId: opt CategoryId;
+   createdAt: Timestamp;
+   description: text;
+   dueDate: opt Timestamp;
+   id: TaskId;
+   owner: UserId;
+   priority: Priority;
+   status: Status;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type Status = 
+ variant {
+   completed;
+   pending;
+ };
+type Priority = 
+ variant {
+   high;
+   low;
+   medium;
+ };
+type DashboardSummary = 
+ record {
+   completedCount: nat;
+   overdueCount: nat;
+   pendingCount: nat;
+   totalTasks: nat;
+ };
+type CreateTaskInput = 
+ record {
+   categoryId: opt CategoryId;
+   description: text;
+   dueDate: opt Timestamp;
+   priority: Priority;
+   title: text;
+ };
+type CategoryId = nat;
+type Category = 
+ record {
+   id: CategoryId;
+   name: text;
+   owner: UserId;
+ };
+service : {
+  createCategory: (name: text) -> (Category);
+  createTask: (input: CreateTaskInput) -> (Task);
+  deleteCategory: (categoryId: CategoryId) -> ();
+  deleteTask: (taskId: TaskId) -> ();
+  getCategories: () -> (vec Category) query;
+  getDashboardSummary: () -> (DashboardSummary) query;
+  getTasks: (filter: TaskFilter) -> (vec Task) query;
+  renameCategory: (categoryId: CategoryId, newName: text) -> (Category);
+  toggleTaskStatus: (taskId: TaskId) -> (Task);
+  updateTask: (input: UpdateTaskInput) -> (Task);
+}
